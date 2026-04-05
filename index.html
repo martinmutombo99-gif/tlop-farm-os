@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>T.LOP Farm OS — The Intelligence System for Zambian Farming</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2D6A4F;--gl:#52B788;--gb:#74C69D;--gold:#C9A84C;--gold-l:#E8C96A;--bg:#030A05;--card:#07110A;--border:#ffffff0d;--border2:#2D6A4F22;--text:#E0DDD5;--muted:#ffffff44;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(#2D6A4F06 1px,transparent 1px),linear-gradient(90deg,#2D6A4F06 1px,transparent 1px);background-size:40px 40px;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 5% 5%,#2D6A4F12 0%,transparent 55%),radial-gradient(ellipse 50% 60% at 95% 95%,#C9A84C08 0%,transparent 55%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;background:#030A05cc;backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 24px #2D6A4F55;}
+.logo-text span:first-child{display:block;font-size:14px;font-weight:800;color:#fff;letter-spacing:1px;line-height:1;}
+.logo-text span:last-child{display:block;font-size:9px;color:#C9A84C88;letter-spacing:2px;margin-top:2px;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-link{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:8px;transition:color .2s;}
+.nav-link:hover{color:#fff;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#000;font-weight:800;font-size:13px;padding:9px 20px;border-radius:10px;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 18px #C9A84C33;transition:transform .2s;white-space:nowrap;display:inline-block;}
+.btn-gold:hover{transform:translateY(-2px);}
+.btn-green-lg{background:linear-gradient(135deg,var(--g),var(--gl));color:#fff;font-weight:800;font-size:16px;padding:16px 36px;border-radius:13px;text-decoration:none;border:none;cursor:pointer;box-shadow:0 6px 28px #2D6A4F55;transition:transform .2s;display:inline-block;}
+.btn-green-lg:hover{transform:translateY(-3px);}
+.btn-ghost-lg{background:#ffffff08;border:1px solid var(--border);color:#fff;font-weight:600;font-size:16px;padding:16px 28px;border-radius:13px;text-decoration:none;cursor:pointer;display:inline-block;}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;}
+.hero-inner{max-width:860px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#2D6A4F18;border:1px solid #2D6A4F44;border-radius:24px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gb);margin-bottom:32px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,84px);font-weight:700;line-height:1.0;letter-spacing:-2.5px;color:#fff;margin-bottom:24px;}
+.hero h1 em{font-style:italic;color:var(--gb);}
+.hero h1 strong{color:var(--gold);}
+.hero-sub{font-size:clamp(15px,2vw,19px);color:#ffffffbb;max-width:620px;margin:0 auto 14px;line-height:1.7;}
+.hero-sub2{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto 44px;font-style:italic;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+.trust-badge{display:inline-flex;align-items:center;gap:8px;background:#C9A84C10;border:1px solid #C9A84C33;border-radius:12px;padding:10px 20px;font-size:12px;color:var(--gold);font-weight:600;}
+
+/* MARQUEE */
+.marquee{position:relative;z-index:1;background:#04090600;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;overflow:hidden;}
+.marquee-inner{display:inline-flex;animation:scroll 25s linear infinite;white-space:nowrap;}
+.marquee-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px;font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--muted);}
+.marquee-item span{color:var(--gb);}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;}
+.wrap{max-width:1060px;margin:0 auto;padding:88px 48px;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gb);text-transform:uppercase;margin-bottom:14px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,52px);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-1px;margin-bottom:16px;}
+.sec-title em{font-style:italic;color:var(--gb);}
+.sec-title strong{color:var(--gold);}
+.sec-sub{font-size:15px;color:var(--muted);max-width:540px;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+/* STATS */
+.stats{position:relative;z-index:1;background:#05090A;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-inner{max-width:960px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;}
+.st{flex:1;min-width:120px;text-align:center;padding:24px 16px;border-right:1px solid var(--border);}
+.st:last-child{border-right:none;}
+.st-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gb);line-height:1;}
+.st-lab{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:5px;font-weight:600;}
+
+/* MODULES */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px;}
+.module{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;transition:all .25s;}
+.module::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mc,var(--gl));}
+.module:hover{transform:translateY(-4px);box-shadow:0 12px 40px #00000055;border-color:var(--border2);}
+.mod-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;opacity:.1;line-height:1;color:var(--mc,var(--gl));margin-bottom:-4px;}
+.mod-icon{font-size:26px;margin-bottom:12px;}
+.mod-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;}
+.mod-body{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.mod-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.mod-tag{font-size:10px;padding:3px 9px;border-radius:10px;font-weight:600;}
+
+/* WHO */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:40px;}
+.who-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all .2s;}
+.who-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.who-icon{font-size:30px;margin-bottom:10px;}
+.who-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:5px;}
+.who-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.who-price{font-size:13px;font-weight:800;color:var(--gold);margin-top:10px;}
+
+/* HOW */
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.how-step{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 22px;text-align:center;}
+.how-num{width:48px;height:48px;border-radius:50%;background:#2D6A4F15;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gb);margin:0 auto 16px;}
+.how-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;}
+.how-body{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* LANGUAGES */
+.langs{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+.lang-chip{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#ddd;transition:border-color .2s;}
+.lang-chip:hover{border-color:var(--border2);}
+.lang-chip span:first-child{font-size:22px;}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:52px;}
+.price-card{background:var(--card);border:2px solid var(--border);border-radius:22px;padding:34px 28px;position:relative;transition:transform .2s;}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.popular{border-color:var(--gold);box-shadow:0 0 50px #C9A84C18;}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#000;font-size:10px;font-weight:800;padding:4px 18px;border-radius:20px;letter-spacing:2px;white-space:nowrap;}
+.price-name{font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:12px;}
+.price-amount{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;color:#fff;line-height:1;}
+.price-period{font-size:13px;color:var(--muted);}
+.price-usd{font-size:11px;color:#ffffff22;margin-left:8px;}
+.price-desc{font-size:12px;color:var(--muted);margin:14px 0 22px;line-height:1.5;}
+.price-feat{display:flex;gap:8px;margin-bottom:9px;font-size:13px;color:#ccc;align-items:flex-start;}
+.price-feat span:first-child{flex-shrink:0;margin-top:1px;}
+.price-btn{width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;font-weight:800;font-size:14px;margin-top:22px;font-family:'Outfit',sans-serif;letter-spacing:.5px;transition:opacity .2s;}
+
+/* PAY */
+.pay-box{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:36px;margin-top:32px;}
+.pay-row{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-bottom:1px solid var(--border);}
+.pay-row:last-child{border-bottom:none;padding-bottom:0;}
+.pay-icon{width:50px;height:50px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.pay-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);margin-bottom:4px;}
+.pay-val{font-size:22px;font-weight:800;color:#fff;margin-bottom:2px;}
+.pay-nm{font-size:13px;color:var(--gb);font-weight:600;margin-bottom:4px;}
+.pay-nt{font-size:12px;color:var(--muted);}
+
+/* EXPANSION */
+.expansion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px;}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;opacity:.7;transition:all .2s;}
+.exp-card:hover{opacity:1;border-color:var(--border2);}
+.exp-icon{font-size:22px;margin-bottom:8px;}
+.exp-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+.exp-body{font-size:11px;color:var(--muted);line-height:1.5;}
+.exp-tag{font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;display:inline-block;margin-top:6px;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);background:#030A05;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+footer p{font-size:11px;color:#ffffff20;letter-spacing:1px;}
+footer a{color:var(--gold);text-decoration:none;font-size:12px;}
+
+@media(max-width:768px){nav{padding:0 20px;}.nav-links{display:none;}.wrap{padding:64px 24px;}.hero{padding:100px 24px 64px;}.how-steps{grid-template-columns:1fr;}.stats-inner{flex-wrap:wrap;}.st{min-width:120px;border-right:none;border-bottom:1px solid var(--border);}.st:last-child{border-bottom:none;}footer{padding:24px;flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🌱</div>
+    <div class="logo-text"><span>T.LOP FARM OS</span><span>T.LOP GROUP · VELTRIX AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#modules" class="nav-link">Modules</a>
+    <a href="#who" class="nav-link">Who It's For</a>
+    <a href="#market" class="nav-link">Market Intelligence</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <a href="#pricing" class="btn-gold">Get Farm OS →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🇿🇲 ZAMBIA'S FARM INTELLIGENCE SYSTEM</div>
+    <h1>
+      Stop Farming<br/>
+      on <em>Guesswork.</em><br/>
+      Start Running on<br/>
+      <strong>Intelligence.</strong>
+    </h1>
+    <p class="hero-sub">T.LOP Farm OS is the digital control center for Zambian farming — telling you what to plant, when to sell, how much profit you will make, and where the best buyers are — before you spend a single kwacha.</p>
+    <p class="hero-sub2">Built for cooperatives, commercial farms, agro-businesses, and serious smallholders. 7 languages. 10 provinces. 24/7.</p>
+    <div class="hero-btns">
+      <a href="#modules" class="btn-green-lg">Explore Farm OS →</a>
+      <a href="#pricing" class="btn-ghost-lg">View Pricing</a>
+    </div>
+    <div class="trust-badge">🛡️ T.LOP Farm OS &nbsp;|&nbsp; T.LOP Group &nbsp;|&nbsp; VELTRIX AI &nbsp;|&nbsp; Founder: Martin Mutombo &nbsp;|&nbsp; Lusaka, Zambia</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <div class="marquee-item">🌾 <span>Field Intelligence</span></div>
+    <div class="marquee-item">💰 <span>Profit Calculator</span></div>
+    <div class="marquee-item">🛒 <span>Buyer Intelligence</span></div>
+    <div class="marquee-item">⛅ <span>Weather Intelligence</span></div>
+    <div class="marquee-item">🔬 <span>Disease Detection</span></div>
+    <div class="marquee-item">📦 <span>Input Tracking</span></div>
+    <div class="marquee-item">📊 <span>Live Market Prices</span></div>
+    <div class="marquee-item">🤖 <span>AI Farm Advisor</span></div>
+    <div class="marquee-item">🌱 <span>Crop Planning</span></div>
+    <div class="marquee-item">📈 <span>Price Trends</span></div>
+    <div class="marquee-item">🌾 <span>Field Intelligence</span></div>
+    <div class="marquee-item">💰 <span>Profit Calculator</span></div>
+    <div class="marquee-item">🛒 <span>Buyer Intelligence</span></div>
+    <div class="marquee-item">⛅ <span>Weather Intelligence</span></div>
+    <div class="marquee-item">🔬 <span>Disease Detection</span></div>
+    <div class="marquee-item">📦 <span>Input Tracking</span></div>
+    <div class="marquee-item">📊 <span>Live Market Prices</span></div>
+    <div class="marquee-item">🤖 <span>AI Farm Advisor</span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="st"><div class="st-val">7</div><div class="st-lab">Intelligence Modules</div></div>
+    <div class="st"><div class="st-val">10</div><div class="st-lab">Provinces Covered</div></div>
+    <div class="st"><div class="st-val">7</div><div class="st-lab">Languages</div></div>
+    <div class="st"><div class="st-val">50+</div><div class="st-lab">Crops Supported</div></div>
+    <div class="st"><div class="st-val">24/7</div><div class="st-lab">AI Farm Advisor</div></div>
+    <div class="st"><div class="st-val">K800</div><div class="st-lab">Starting Price</div></div>
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">The Problem</div>
+    <h2 class="sec-title">Most Zambian farms run on<br/><em>notebooks, guesswork,</em><br/><strong>and WhatsApp.</strong></h2>
+    <p class="sec-sub">Farmers plant without knowing the right timing. They harvest without knowing the best price. They sell without knowing the best buyer. They calculate profit in their head and get it wrong. T.LOP Farm OS ends all of that.</p>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-label">The 7 Intelligence Modules</div>
+    <h2 class="sec-title">One system.<br/><em>Every farming decision.</em></h2>
+    <p class="sec-sub">T.LOP Farm OS is not an app. It is a complete farm intelligence system — the digital brain your farm has always needed.</p>
+
+    <div class="modules-grid">
+      <div class="module" style="--mc:#74C69D;">
+        <div class="mod-num">01</div><div class="mod-icon">🌾</div>
+        <div class="mod-title">Field Intelligence</div>
+        <div class="mod-body">Record every field, every crop, every input. Automatically calculates days to harvest, expected yield in bags, fertilizer needed, and estimated kwacha value. Real-time growth tracking.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#74C69D18;color:#74C69D;border:1px solid #74C69D33;">Yield Prediction</span><span class="mod-tag" style="background:#74C69D18;color:#74C69D;border:1px solid #74C69D33;">Growth Tracking</span></div>
+      </div>
+      <div class="module" style="--mc:#C9A84C;">
+        <div class="mod-num">02</div><div class="mod-icon">💰</div>
+        <div class="mod-title">Profit Intelligence</div>
+        <div class="mod-body">Most farmers think they profit when they actually lose money. Farm OS shows real numbers — every cost, every kwacha, real profit or loss, and ROI percentage calculated automatically.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#C9A84C18;color:#C9A84C;border:1px solid #C9A84C33;">ROI Calculator</span><span class="mod-tag" style="background:#C9A84C18;color:#C9A84C;border:1px solid #C9A84C33;">Cost Tracking</span></div>
+      </div>
+      <div class="module" style="--mc:#F59E0B;">
+        <div class="mod-num">03</div><div class="mod-icon">🛒</div>
+        <div class="mod-title">Buyer Intelligence</div>
+        <div class="mod-body">Farmers harvest first then search for buyers. Farm OS shows available buyers, demand quantity, nearest markets, and best prices — before you harvest. Never sell blind again.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#F59E0B18;color:#F59E0B;border:1px solid #F59E0B33;">8+ Verified Buyers</span><span class="mod-tag" style="background:#F59E0B18;color:#F59E0B;border:1px solid #F59E0B33;">Price Comparison</span></div>
+      </div>
+      <div class="module" style="--mc:#60A5FA;">
+        <div class="mod-num">04</div><div class="mod-icon">⛅</div>
+        <div class="mod-title">Weather Intelligence</div>
+        <div class="mod-body">Farm-specific weather alerts linked to your actual crops. Know exactly when to apply fertilizer, when NOT to spray, when to irrigate, and when to harvest based on 7-day forecasts.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#60A5FA18;color:#60A5FA;border:1px solid #60A5FA33;">7-Day Forecast</span><span class="mod-tag" style="background:#60A5FA18;color:#60A5FA;border:1px solid #60A5FA33;">Farm Advice</span></div>
+      </div>
+      <div class="module" style="--mc:#EF4444;">
+        <div class="mod-num">05</div><div class="mod-icon">🔬</div>
+        <div class="mod-title">Disease Intelligence</div>
+        <div class="mod-body">Select symptoms you see on your crop. AI instantly identifies likely pest or disease and gives treatment guidance using Zambian product names available at your local agro-dealer.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#EF444418;color:#EF4444;border:1px solid #EF444433;">AI Diagnosis</span><span class="mod-tag" style="background:#EF444418;color:#EF4444;border:1px solid #EF444433;">Treatment Plans</span></div>
+      </div>
+      <div class="module" style="--mc:#A855F7;">
+        <div class="mod-num">06</div><div class="mod-icon">📦</div>
+        <div class="mod-title">Input Intelligence</div>
+        <div class="mod-body">Track every bag of fertilizer, every litre of pesticide, every packet of seed. Low stock alerts before you run out. Cost per input analysis. Full inventory management.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#A855F718;color:#A855F7;border:1px solid #A855F733;">Stock Alerts</span><span class="mod-tag" style="background:#A855F718;color:#A855F7;border:1px solid #A855F733;">Cost Analysis</span></div>
+      </div>
+      <div class="module" style="--mc:#22C55E;grid-column:span 1;">
+        <div class="mod-num">07</div><div class="mod-icon">📊</div>
+        <div class="mod-title">Live Market Intelligence</div>
+        <div class="mod-body">Real-time Zambian crop prices by district. Sell now or wait recommendations. Demand alerts when shortages occur. Price trend analysis. The module that makes farmers trust Farm OS with real money decisions.</div>
+        <div class="mod-tags"><span class="mod-tag" style="background:#22C55E18;color:#22C55E;border:1px solid #22C55E33;">Live Prices</span><span class="mod-tag" style="background:#22C55E18;color:#22C55E;border:1px solid #22C55E33;">Sell/Wait Decisions</span><span class="mod-tag" style="background:#22C55E18;color:#22C55E;border:1px solid #22C55E33;">Demand Alerts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- WHO -->
+<section id="who">
+  <div class="wrap">
+    <div class="sec-label">Who It Serves</div>
+    <h2 class="sec-title">Do not only target<br/><em>individual farmers first.</em></h2>
+    <p class="sec-sub">The fastest-paying clients are organisations. Cooperatives, commercial farms, and agro-businesses pay faster, pay more, and stay longer.</p>
+    <div class="who-grid">
+      <div class="who-card"><div class="who-icon">🤝</div><div class="who-title">Cooperatives</div><div class="who-desc">Managing 20-200 farmers. Need group records, profit tracking, and collective buyer intelligence.</div><div class="who-price">K2,000–K5,000/mo</div></div>
+      <div class="who-card"><div class="who-icon">🏗️</div><div class="who-title">Commercial Farms</div><div class="who-desc">50+ acres. Multi-crop operations needing full intelligence and input tracking.</div><div class="who-price">K1,500–K3,000/mo</div></div>
+      <div class="who-card"><div class="who-icon">🌾</div><div class="who-title">Agro-Businesses</div><div class="who-desc">Input dealers and processors needing supply chain and demand intelligence.</div><div class="who-price">K1,000–K2,500/mo</div></div>
+      <div class="who-card"><div class="who-icon">📊</div><div class="who-title">Farm Consultants</div><div class="who-desc">Agricultural advisors managing multiple client farms from one dashboard.</div><div class="who-price">K800–K2,000/mo</div></div>
+      <div class="who-card"><div class="who-icon">🌍</div><div class="who-title">NGOs & Development</div><div class="who-desc">Organizations supporting smallholders who need data, records and impact tracking.</div><div class="who-price">K3,000–K10,000/mo</div></div>
+      <div class="who-card"><div class="who-icon">👨‍🌾</div><div class="who-title">Serious Smallholders</div><div class="who-desc">Individual farmers with 2+ acres who want to know their real profit and best market.</div><div class="who-price">K800/month</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- MARKET INTELLIGENCE SECTION -->
+<section id="market">
+  <div class="wrap">
+    <div class="sec-label">Live Market Intelligence</div>
+    <h2 class="sec-title">Know the price<br/><em>before you harvest.</em></h2>
+    <p class="sec-sub">The strongest missing piece in Zambian farming — real-time market intelligence that tells you when to sell, where to sell, and how much to expect.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:48px;">
+      <div style="background:var(--card);border:1px solid #22c55e33;border-radius:18px;padding:24px;border-left:3px solid #22c55e;">
+        <div style="font-size:24px;margin-bottom:12px;">🍅</div>
+        <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:6px;">TOMATO SHORTAGE ALERT</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Lusaka tomato prices up 45% this week. Ndola paying K38/crate — highest in Zambia. Farmers with tomatoes: sell within 3-5 days.</div>
+        <div style="font-size:22px;font-weight:800;color:#22c55e;font-family:'Cormorant Garamond',serif;">K34–K38<span style="font-size:13px;color:var(--muted);font-weight:400;">/crate</span></div>
+      </div>
+      <div style="background:var(--card);border:1px solid #C9A84C33;border-radius:18px;padding:24px;border-left:3px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:12px;">🌽</div>
+        <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:6px;">MAIZE — HOLD FOR JANUARY</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Current K262/bag in Lusaka, K275 in Ndola. January premium expected K285-K300. Farmers with storage: hold 30-40% of stock.</div>
+        <div style="font-size:22px;font-weight:800;color:var(--gold);font-family:'Cormorant Garamond',serif;">K262–K275<span style="font-size:13px;color:var(--muted);font-weight:400;">/bag now</span></div>
+      </div>
+      <div style="background:var(--card);border:1px solid #3B82F633;border-radius:18px;padding:24px;border-left:3px solid #60A5FA;">
+        <div style="font-size:24px;margin-bottom:12px;">🧅</div>
+        <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:6px;">ONION SHORTAGE — COPPERBELT</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Ndola and Kitwe onion shortage. Kitwe paying K5/kg — exceptional rate. Opportunity for farmers with irrigation who can grow dry season onions.</div>
+        <div style="font-size:22px;font-weight:800;color:#60A5FA;font-family:'Cormorant Garamond',serif;">K4.80–K5.00<span style="font-size:13px;color:var(--muted);font-weight:400;">/kg</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">How It Works</div>
+    <h2 class="sec-title">Live on your farm<br/><em>within 24 hours.</em></h2>
+    <div class="how-steps">
+      <div class="how-step"><div class="how-num">01</div><div class="how-title">You pay the setup</div><div class="how-body">Send payment to Airtel 0979 508 886. We activate your Farm OS and personalise it for your farm, province, and crops.</div></div>
+      <div class="how-step"><div class="how-num">02</div><div class="how-title">You enter your farm details</div><div class="how-body">Add your fields, crops, and inputs. Farm OS begins calculating yields, profit, and harvest timelines automatically.</div></div>
+      <div class="how-step"><div class="how-num">03</div><div class="how-title">You farm with intelligence</div><div class="how-body">Every decision — when to plant, spray, sell, or wait — guided by AI. Your farm runs smarter from day one.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Languages</div>
+    <h2 class="sec-title">Every Zambian farmer.<br/><em>Every language.</em></h2>
+    <p class="sec-sub">Farm OS speaks to farmers in their own language — so intelligence is accessible to every farmer in every province of Zambia and beyond.</p>
+    <div class="langs">
+      <div class="lang-chip"><span>🇬🇧</span> English</div>
+      <div class="lang-chip"><span>🇿🇲</span> Bemba (Icibemba)</div>
+      <div class="lang-chip"><span>🇿🇲</span> Nyanja (Chinyanja)</div>
+      <div class="lang-chip"><span>🇿🇲</span> Tonga (Chitonga)</div>
+      <div class="lang-chip"><span>🇫🇷</span> French</div>
+      <div class="lang-chip"><span>🇰🇪</span> Swahili</div>
+      <div class="lang-chip"><span>🇨🇳</span> Chinese</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- FUTURE EXPANSION -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Future Expansion</div>
+    <h2 class="sec-title">Where Farm OS<br/><em>is going next.</em></h2>
+    <p class="sec-sub">Version 1 solves the immediate problem. The roadmap builds the infrastructure of African agricultural intelligence.</p>
+    <div class="expansion-grid">
+      <div class="exp-card"><div class="exp-icon">💳</div><div class="exp-title">Loan Scoring</div><div class="exp-body">Show farmers if they qualify for agri-financing based on their farm records.</div><span class="exp-tag" style="background:#F59E0B18;color:#F59E0B;border:1px solid #F59E0B33;">2026</span></div>
+      <div class="exp-card"><div class="exp-icon">🔗</div><div class="exp-title">Direct Buyer Connection</div><div class="exp-body">Farmers connect directly with verified buyers without middlemen.</div><span class="exp-tag" style="background:#F59E0B18;color:#F59E0B;border:1px solid #F59E0B33;">2026</span></div>
+      <div class="exp-card"><div class="exp-icon">🚛</div><div class="exp-title">Transport Coordination</div><div class="exp-body">Book trucks to move produce directly from the farm dashboard.</div><span class="exp-tag" style="background:#3B82F618;color:#60A5FA;border:1px solid #3B82F633;">2027</span></div>
+      <div class="exp-card"><div class="exp-icon">🛒</div><div class="exp-title">Input Ordering</div><div class="exp-body">Order seeds and fertilizer directly through Farm OS at bulk prices.</div><span class="exp-tag" style="background:#3B82F618;color:#60A5FA;border:1px solid #3B82F633;">2027</span></div>
+      <div class="exp-card"><div class="exp-icon">🤝</div><div class="exp-title">Cooperative Dashboard</div><div class="exp-body">Manage hundreds of farmers under one cooperative intelligence system.</div><span class="exp-tag" style="background:#A855F718;color:#A855F7;border:1px solid #A855F733;">2028</span></div>
+      <div class="exp-card"><div class="exp-icon">📊</div><div class="exp-title">National Data Layer</div><div class="exp-body">Aggregate farm data becomes strategic intelligence for Zambia's food system.</div><span class="exp-tag" style="background:#A855F718;color:#A855F7;border:1px solid #A855F733;">2030</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-label">Investment</div>
+    <h2 class="sec-title">Expert farm intelligence.<br/><em>Every single day.</em></h2>
+    <p class="sec-sub">A professional agronomist charges K500-K2,000 per farm visit. Farm OS gives you expert intelligence every day for a fraction of that cost.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name" style="color:var(--gb);">SMALLHOLDER</div>
+        <div><span class="price-amount">K800</span><span class="price-period">/month</span><span class="price-usd">($40 USD)</span></div>
+        <div class="price-desc">For individual farmers with 1-10 acres who want to know their real profit and best market.</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> Field Intelligence (up to 3 fields)</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> Profit Calculator</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> Disease AI Advisor</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> Weather Intelligence</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> Market Prices</div>
+        <div class="price-feat"><span style="color:var(--gb);">✓</span> 7 languages</div>
+        <a href="https://wa.me/260979508886?text=Hi%20Martin%2C%20I%20want%20T.LOP%20Farm%20OS%20Smallholder" target="_blank"><button class="price-btn" style="background:#2D6A4F22;color:var(--gb);border:1px solid #2D6A4F44;">Get Smallholder →</button></a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">BEST VALUE</div>
+        <div class="price-name" style="color:var(--gold);">COMMERCIAL</div>
+        <div><span class="price-amount">K2,000</span><span class="price-period">/month</span><span class="price-usd">($100 USD)</span></div>
+        <div class="price-desc">For commercial farms, cooperatives, and serious agro-businesses needing full intelligence.</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> All 7 Intelligence Modules</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> Unlimited fields</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> Live Market Intelligence</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> Input stock tracking</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> 5 users</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> Priority support</div>
+        <div class="price-feat"><span style="color:var(--gold);">✓</span> Monthly farm report</div>
+        <a href="https://wa.me/260979508886?text=Hi%20Martin%2C%20I%20want%20T.LOP%20Farm%20OS%20Commercial" target="_blank"><button class="price-btn" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#000;">Get Commercial Plan →</button></a>
+      </div>
+      <div class="price-card">
+        <div class="price-name" style="color:#A855F7;">ENTERPRISE</div>
+        <div><span class="price-amount">K5,000</span><span class="price-period">/month</span><span class="price-usd">($250 USD)</span></div>
+        <div class="price-desc">For large cooperatives, NGOs, agricultural companies, and development organisations.</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> Everything in Commercial</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> Custom AI training</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> Export market intelligence</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> Unlimited users</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> White-label option</div>
+        <div class="price-feat"><span style="color:#A855F7;">✓</span> Dedicated support</div>
+        <a href="https://wa.me/260979508886?text=Hi%20Martin%2C%20I%20want%20T.LOP%20Farm%20OS%20Enterprise" target="_blank"><button class="price-btn" style="background:#A855F720;color:#A855F7;border:1px solid #A855F740;">Get Enterprise →</button></a>
+      </div>
+    </div>
+
+    <div class="pay-box">
+      <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:24px;">💳 How to Pay</div>
+      <div class="pay-row">
+        <div class="pay-icon" style="background:#FF000018;">📱</div>
+        <div><div class="pay-lbl">AIRTEL MONEY</div><div class="pay-val">0979 508 886</div><div class="pay-nm">Martin Mainza</div><div class="pay-nt">Send payment → screenshot → WhatsApp us → Farm OS activated within 24 hours.</div></div>
+      </div>
+      <div class="pay-row">
+        <div class="pay-icon" style="background:#25D36620;">💬</div>
+        <div><div class="pay-lbl">WHATSAPP</div><div class="pay-val">+260 979 508 886</div><div class="pay-nm">Martin Mutombo — T.LOP Group</div><div class="pay-nt">Message your farm size, province, and crop types. We personalise Farm OS for your operation.</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:14px;">
+      <p style="font-size:13px;color:var(--muted);">🔒 7-day free trial · No long contracts · Cancel anytime · Setup within 24 hours · No technical knowledge needed</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div style="background:linear-gradient(135deg,#050F07,#030A05);border:1px solid #2D6A4F33;border-radius:28px;padding:68px 56px;text-align:center;border-top:3px solid var(--gold);position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,#2D6A4F08,transparent);pointer-events:none;"></div>
+      <div style="position:relative;z-index:1;">
+        <p style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:20px;">THE STRATEGIC TRUTH</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,54px);font-weight:700;color:#fff;margin-bottom:18px;letter-spacing:-1.5px;line-height:1.05;">
+          Whoever controls farm decisions<br/><em style="color:var(--gb);">controls farm value.</em><br/><strong style="color:var(--gold);">That company is T.LOP Group.</strong>
+        </h2>
+        <p style="font-size:16px;color:var(--muted);margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7;">
+          Agriculture is moving toward data. The farms that adopt intelligence systems now will outperform, outsell, and outlast those that do not. The window to be first is open now.
+        </p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/260979508886?text=Hi%20Martin%2C%20I%20want%20T.LOP%20Farm%20OS" target="_blank" class="btn-green-lg">WhatsApp to Get Started →</a>
+          <a href="#pricing" class="btn-ghost-lg">View All Plans</a>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:24px;">📍 Lusaka, Zambia &nbsp;·&nbsp; martinmutombo99@gmail.com &nbsp;·&nbsp; +260 979 508 886</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p style="color:#ffffff33;font-size:12px;font-weight:600;margin-bottom:4px;">T.LOP FARM OS · T.LOP GROUP · VELTRIX AI</p>
+    <p>© 2026 Martin Mutombo · Lusaka, Zambia · Zambia's Farm Intelligence System</p>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;">
+    <a href="https://wa.me/260979508886" target="_blank">WhatsApp</a>
+    <a href="mailto:martinmutombo99@gmail.com">Email</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+</footer>
+
+</body>
+</html>
